@@ -1,0 +1,19 @@
+## 2singleassemble.sh
+# Prepare the sample list file (one sample per line).
+# Input argument 1: File containing the list of sample names.
+# Input argument 2: File containing the path to the raw data directory.
+samplelist=$1
+rawpath=$2
+samplelist=$(cat $samplelist)
+cd $(cat $rawpath) # Directory containing clipdata
+cd ../fa
+mkdir -p ../01assembly/single
+mkdir -p ../01assembly/bowtiedb/
+
+# Run single-sample assembly for each sample using Megahit
+for i in $samplelist # Individual sample name
+do
+    megahit --kmin-1pass -m 0.9 --k-list 27,37,47,57,67,77,87 --min-contig-len 300 -t 196 -1 $i.1.fa -2 $i.2.fa -o ../01assembly/single/$i
+    date
+    echo "$i is assembled"
+done

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/bash 
 # Script Description: Quality control, rRNA depletion, and host sequence filtering for NGS data
 # Version 1.2, added --rrna feature
 

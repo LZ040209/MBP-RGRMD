@@ -27,7 +27,7 @@ R (>= 4.0): with libraries 'data.table', 'dplyr', 'tidyr'
 This script automates quality control (CheckM2), dereplication (dRep), taxonomic classification (GTDB-Tk), and builds the final unified GEM index.
 
 bash
-# Example: Run pipeline with 128 threads to build a 95% ANI index
+Example: Run pipeline with 128 threads to build a 95% ANI index
 ./RGRMD.sh -b /path/to/workdir -D /path/to/databases -t 128 -a 95
 
 
@@ -36,7 +36,7 @@ bash
 This script maps raw metagenomic reads against the RGRMD GEM index, calculates abundance (TPM), and generates species-level abundance profiles.
 
 bash
-# Example: Map reads and profile abundance with 192 threads
+Example: Map reads and profile abundance with 192 threads
 ./MBP.sh -i /path/to/fastq_dir -o /path/to/output_dir -t 192
 
 *Note: Make sure to open `MBP.sh` and update the paths to your database files ('REFINDEX', 'GTDB_BAC', 'GTDB_AR', 'GTDB_PRO') at the beginning of the script before running.*
